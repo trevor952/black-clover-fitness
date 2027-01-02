@@ -705,6 +705,16 @@
     .hero-title { font-size: 29px !important; }
     .price-main { font-size: 36px !important; }
   }
+
+  .sticky-cta{display:none}
+  @media (max-width:900px){
+    .hero-inner{display:flex;flex-direction:column}
+    .hero-left{display:contents}
+    .hero-eyebrow{order:1}.hero-title{order:2}.price-badge{order:3}.hero-subtitle{order:4}.hero-cta{order:5;align-self:flex-start}.form-card{order:6;width:100%}.schedule-wrap{order:7}.stars-row{order:8}
+    body{padding-bottom:72px}
+    .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:200;background:var(--green);color:var(--white);text-align:center;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1.5px;padding:16px;text-decoration:none}
+    .sticky-cta.hidden{display:none}
+  }
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-11342344159"></script>
@@ -767,6 +777,7 @@ src="https://www.facebook.com/tr?id=705717373616645&ev=PageView&noscript=1"
 
       <p class="hero-subtitle">30 days of Block Training — our small-group strength training in West Omaha — for $149. Three 45-minute coached sessions per week, on a real progression. It starts with a free strategy session to confirm Block is the right fit, or whether Semi-Private would serve you better. No automatic rollover.</p>
 
+      <a class="btn-large hero-cta" href="#top-form" onclick="document.getElementById('top-form').scrollIntoView({behavior:'smooth'});return false;" style="margin-bottom:28px;">Check January Spots</a>
       <div class="schedule-wrap">
         <div class="schedule-label">Limited January Session Times &amp; Spots</div>
         <div class="schedule-grid">
@@ -787,7 +798,7 @@ src="https://www.facebook.com/tr?id=705717373616645&ev=PageView&noscript=1"
     <div class="form-card" id="top-form" style="scroll-margin-top: 90px;">
       <div class="form-card-label">Interested? Let's Talk First.</div>
       <div class="form-card-title">Tell Us About Yourself</div>
-      <div class="form-card-sub">Takes 30 seconds. Trevor or a coach will reach out to schedule your free strategy session &mdash; a qualification conversation to confirm Block Training is the right fit, or whether Semi-Private training would serve you better, before you commit to anything.</div>
+      <div class="form-card-sub">Takes 30 seconds. We'll reach out to schedule your free strategy session and confirm Block is the right fit before you commit to anything.</div>
       <div class="ghl-form-wrap">
         <iframe
           src="https://gym.blackcloverfitnessomaha.com/widget/form/dSOaZpC95SzwuyVILvjG"
@@ -1025,7 +1036,10 @@ src="https://www.facebook.com/tr?id=705717373616645&ev=PageView&noscript=1"
   <div class="footer-text">3821 N 167th Ct, Omaha, NE 68116 · Near 168th &amp; Maple &nbsp;·&nbsp; Call <a href="tel:4029642300">(402) 964-2300</a> (call-only, no texts) &nbsp;·&nbsp; <a href="https://blackcloverfitnessomaha.com/fitness-programs/" target="_blank">View Programs</a></div>
 </footer>
 
+<a class="sticky-cta" id="sticky-cta" href="#top-form" onclick="document.getElementById('top-form').scrollIntoView({behavior:'smooth'});return false;">Check January Spots — $149 / 30 Days</a>
 <script>
+  const sticky=document.getElementById('sticky-cta');
+  new IntersectionObserver(e=>{sticky.classList.toggle('hidden',e[0].isIntersecting)},{threshold:0.15}).observe(document.getElementById('top-form'));
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
